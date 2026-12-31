@@ -1,0 +1,43 @@
+OxDocs Binary Distribution License
+Copyright (c) 2026 Vladislav Zyuzin. All rights reserved.
+
+1. Permitted Free Use
+You are granted a free, non-exclusive, worldwide, revocable license to download,
+install, and run the prebuilt OxDocs / OxDocx binaries distributed in this
+repository for:
+  (a) Personal, educational, academic, evaluation, and benchmarking use; and
+  (b) Internal business and production document conversion inside your own
+      organization (including internal servers, microservices, pipelines, and
+      containers), with no page limits, no watermarks, and no telemetry.
+
+2. Restrictions (Commercial License Required)
+Without a separate written Commercial / OEM License from the copyright holder,
+you may NOT:
+  (a) Embed, bundle, wrap, or redistribute OxDocs / OxDocx binaries as part of
+      a competing office suite, document editor, word processor, spreadsheet
+      editor, presentation editor, PDF editor, or developer SDK;
+  (b) Offer the binaries as a standalone public or paid document-conversion API,
+      SaaS conversion service, or white-label conversion product for third
+      parties;
+  (c) Sell, sublicense, rent, or commercially redistribute the binaries; or
+  (d) Decompile, disassemble, or reverse-engineer the binaries, except to the
+      minimum extent expressly permitted by applicable mandatory law.
+
+3. Commercial / OEM Licensing & Source Access
+Commercial OEM licenses (embedding in third-party products, public conversion
+APIs, custom builds, source code access, and enterprise SLA) are available from
+the copyright holder.
+Contact: vlados9597@mail.ru or open an issue at:
+https://github.com/ZuyVladislav/oxdocs/issues
+
+4. Attribution & Third-Party Notices
+Bundled open-source fonts and third-party crates retain their respective
+licenses (OFL-1.1, Apache-2.0, MIT).
+
+5. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
