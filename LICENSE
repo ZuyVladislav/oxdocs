@@ -4,7 +4,7 @@ Copyright (c) 2026 Vladislav Zyuzin. All rights reserved.
 1. Permitted Free Use
 You are granted a free, non-exclusive, worldwide, revocable license to download,
 install, and run the prebuilt OxDocs / OxDocx binaries distributed in this
-repository for:
+release for:
   (a) Personal, educational, academic, evaluation, and benchmarking use; and
   (b) Internal business and production document conversion inside your own
       organization (including internal servers, microservices, pipelines, and
@@ -31,8 +31,12 @@ Contact: vlados9597@mail.ru or open an issue at:
 https://github.com/ZuyVladislav/oxdocs/issues
 
 4. Attribution & Third-Party Notices
-Bundled open-source fonts and third-party crates retain their respective
-licenses (OFL-1.1, Apache-2.0, MIT).
+Bundled open-source fonts and third-party libraries retain their respective
+licenses (including Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, Zlib,
+Unicode-3.0, OFL-1.1, GFL-1.0 / LPPL-1.3c, CC0-1.0, 0BSD, BSL-1.0, and
+Unlicense), as detailed in NOTICE, THIRD-PARTY-NOTICES.txt, and the licenses/
+directory. Those third-party licenses govern only their respective components
+and do not apply to OxDocs / OxDocx as a whole.
 
 5. Disclaimer of Warranty & Limitation of Liability
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

@@ -1,6 +1,8 @@
 # OxDocx v2.6 Benchmarks & Methodology
 
-This document records the complete benchmark methodology, engine versions, hardware/environment setup, and quantitative results for **OxDocx v2.6.0 (Pure Rust Direct Layout Engine)** alongside prior **v2.x** and **v1.0** baselines across **1,070 general documents (8,955 pages)**, a **150-document legacy regression suite**, a **22-document non-Word producer suite**, an **extended 281-document open training suite**, the **1,617-document Open World corpus**, the **400-document NDB-400 All Markup suite**, and **NDB `convert_1000` (edition 2026-12, 1,000 documents / 5,429 pages, both Mac Word and WinWord 11 oracles)**.
+This document records the complete benchmark methodology, engine versions, hardware/environment setup, and quantitative results for **OxDocx v2.6.x (`v2.6.0` / `v2.6.1`, Pure Rust Direct Layout Engine)** alongside prior **v2.x** and **v1.0** baselines across **1,070 general documents (8,955 pages)**, a **150-document legacy regression suite**, a **22-document non-Word producer suite**, an **extended 281-document open training suite**, the **1,617-document Open World corpus**, the **400-document NDB-400 All Markup suite**, and **NDB `convert_1000` (edition 2026-12, 1,000 documents / 5,429 pages, both Mac Word and WinWord 11 oracles)**.
+
+> Note: `v2.6.1` is rebuilt from the same layout engine code as `v2.6.0` with updated binary distribution licensing (`OxDocs Binary Distribution License`), third-party license bundle (`THIRD-PARTY-NOTICES.txt` + `licenses/`), and build-path sanitization, preserving identical pagination and visual accuracy.
 
 ---
 

@@ -1,0 +1,264 @@
+OxDocx - Third-Party Software and Font Notices
+===============================================================================
+
+OxDocx itself is Copyright (c) 2026 Vladislav Zyuzin and is licensed under the
+OxDocs Binary Distribution License (see LICENSE).
+
+This file enumerates all third-party Rust crates, vendored components, ICC
+color profiles, and bundled open-source fonts included in OxDocx binary
+distributions. Each third-party component remains licensed under its own
+original license (full texts are included in the licenses/ directory). None of
+these third-party licenses apply to OxDocx as a whole.
+
+Where a dependency is dual- or multi-licensed (for example `MIT OR Apache-2.0`
+or `MIT OR Apache-2.0 OR LGPL-2.1-or-later`), OxDocx elects the permissive
+MIT or Apache-2.0 option.
+
+===============================================================================
+1. Vendored & Modified Third-Party Components
+===============================================================================
+
+- krilla 0.8.2 (modified vendored copy)
+  Upstream: https://github.com/LaurenzV/krilla
+  Author: Laurenz Stampfl and contributors
+  License: MIT OR Apache-2.0 (distributed under Apache-2.0; licenses/APACHE-2.0.txt)
+  Modifications (Apache-2.0 Section 4(b)):
+    * src/text/font.rs: emits skrifa-selected ascent/descent respecting USE_TYPO_METRICS.
+    * Annotation bounds updated to use primitive f32 infinity constants.
+  Bundled ICC profiles (sRGB-v2-magic.icc, sRGB-v4.icc, sGrey-v2-magic.icc,
+  sGrey-v4.icc): CC0-1.0 (licenses/CC0-1.0.txt).
+
+===============================================================================
+2. Bundled Open-Source Fallback Fonts (21 unmodified font files)
+===============================================================================
+
+- Caladea (Regular, Bold, Italic, BoldItalic) | v1.002 | Apache-2.0
+  Copyright (c) 2012 Huerta Tipografia
+  License text: licenses/APACHE-2.0.txt
+
+- Carlito (Regular, Bold, Italic, BoldItalic; unmodified) | v1.103 | OFL-1.1
+  Copyright (c) 2010-2013 by tyPoland Lukasz Dziedzic with Reserved Font Name "Carlito"
+  License text: licenses/OFL-1.1.txt
+
+- Liberation Mono (Regular, Bold, Italic, BoldItalic) | v2.1.5 | OFL-1.1
+  Digitized data Copyright (c) 2010 Google Corporation; Copyright (c) 2012 Red Hat, Inc.
+  License text: licenses/OFL-1.1.txt
+
+- Liberation Sans (Regular, Bold, Italic, BoldItalic) | v2.1.5 | OFL-1.1
+  Digitized data Copyright (c) 2010 Google Corporation; Copyright (c) 2012 Red Hat, Inc.
+  License text: licenses/OFL-1.1.txt
+
+- Liberation Serif (Regular, Bold, Italic, BoldItalic) | v2.1.5 | OFL-1.1
+  Digitized data Copyright (c) 2010 Google Corporation; Copyright (c) 2012 Red Hat, Inc.
+  License text: licenses/OFL-1.1.txt
+
+- NewComputerModernMath (NewCMMath-Regular.otf; unmodified) | v4.0 | GFL-1.0 / LPPL-1.3c
+  Copyright (c) 2019-2026 Antonis Tsolomitis
+  License text: licenses/GFL-1.0.txt, licenses/LPPL-1.3c.txt
+
+Note: Numeric font metric tables in `oxdocx-metrics` contain zero glyph
+outlines or proprietary font data; they include numeric OpenType metrics
+derived from Lato 2.015 (Copyright 2011-2015 tyPoland, Lukasz Dziedzic,
+OFL-1.1) and Open Sans (Copyright 2020 The Open Sans Project Authors,
+OFL-1.1 / Apache-2.0).
+
+===============================================================================
+3. Required Upstream Attribution Notices from Dependencies
+===============================================================================
+
+- subsetter 0.2.6 (MIT OR Apache-2.0):
+  * Adapted code from ttf-parser: Copyright (c) 2018 Yevhenii Reizner (MIT)
+  * Adapted code from fonttools: Copyright (c) 2017 Just van Rossum (MIT)
+
+- cfg_aliases 0.2.2 (MIT):
+  * Adapted macro code from tectonic_cfg_support (MIT)
+
+- ICU4X / Unicode crates (yoke, yoke-derive, zerofrom, zerofrom-derive,
+  unicode-ident, unicode-properties) (Unicode-3.0):
+  * Copyright (c) 1991-2026 Unicode, Inc.
+  * Portions of ICU4X adapted from ICU4C / ICU4J:
+    ICU 1.8.1 to ICU 57.1 Copyright (c) 1995-2016 International Business
+    Machines Corporation and others.
+
+- BSD / Zlib / 0BSD / BSL-1.0 / CC0-1.0 direct copyright attributions:
+  * arrayref 0.3.9 (BSD-2-Clause): Copyright (c) 2015 David Roundy
+  * tiny-skia 0.12.0 & tiny-skia-path 0.12.0 (BSD-3-Clause): Copyright (c) 2020 Yevhenii Reizner & Linebender Authors
+  * slotmap 1.1.1 (Zlib): Copyright (c) 2021 Orson Peters
+  * zlib-rs 0.6.9 (Zlib): Copyright (c) 2024 Trifecta Tech Foundation
+  * adler2 2.0.1 (0BSD OR MIT OR Apache-2.0): Copyright (c) Jonas Schievink
+  * zerocopy 0.8.65 (BSD-2-Clause OR Apache-2.0 OR MIT): Copyright 2023 The Fuchsia Authors / Google LLC
+
+===============================================================================
+4. Complete Third-Party Rust Crate Inventory (152 packages)
+===============================================================================
+
+- adler2 2.0.1 (0BSD OR MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/oyvindln/adler2
+- aho-corasick 1.1.5 (Unlicense OR MIT) [cli/lib,wasm] | https://github.com/BurntSushi/aho-corasick
+- arrayref 0.3.9 (BSD-2-Clause) [cli/lib,wasm] | https://github.com/droundy/arrayref
+- arrayvec 0.7.8 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/bluss/arrayvec
+- autocfg 1.5.1 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/cuviper/autocfg
+- base64 0.22.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/marshallpierce/rust-base64
+- bitflags 2.13.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/bitflags/bitflags
+- bumpalo 3.20.4 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/fitzgen/bumpalo
+- bytemuck 1.25.2 (Zlib OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/Lokathor/bytemuck
+- bytemuck_derive 1.12.1 (Zlib OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/Lokathor/bytemuck
+- byteorder-lite 0.1.0 (Unlicense OR MIT) [cli/lib,wasm] | https://github.com/image-rs/byteorder-lite
+- cfg-if 1.0.5 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/cfg-if
+- cfg_aliases 0.2.2 (MIT) [cli/lib,wasm] | https://github.com/katharostech/cfg_aliases
+- color_quant 1.1.0 (MIT) [cli/lib,wasm] | https://github.com/image-rs/color_quant.git
+- constant_time_eq 0.6.2 (CC0-1.0 OR MIT-0 OR Apache-2.0) [cli/lib,wasm] | https://codeberg.org/cesarb/constant_time_eq
+- core_maths 0.1.1 (MIT) [cli/lib,wasm] | https://github.com/robertbastian/core_maths
+- crc32fast 1.5.6 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/srijs/rust-crc32fast
+- crossbeam-deque 0.8.8 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/crossbeam-rs/crossbeam
+- crossbeam-epoch 0.9.21 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/crossbeam-rs/crossbeam
+- crossbeam-utils 0.8.23 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/crossbeam-rs/crossbeam
+- crunchy 0.2.4 (MIT) [cli/lib,wasm] | https://github.com/eira-fransham/crunchy
+- data-url 0.3.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/servo/rust-url
+- deranged 0.5.9 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/jhpratt/deranged
+- either 1.19.0 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rayon-rs/either
+- equivalent 1.0.3 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/indexmap-rs/equivalent
+- euclid 0.22.14 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/servo/euclid
+- fax 0.2.7 (MIT) [cli/lib,wasm] | https://github.com/pdf-rs/fax
+- fdeflate 0.3.7 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/image-rs/fdeflate
+- flate2 1.1.11 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/flate2-rs
+- float-cmp 0.9.0 (MIT) [cli/lib,wasm] | https://github.com/mikedilger/float-cmp
+- font-types 0.11.3 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/googlefonts/fontations
+- fontconfig-parser 0.5.8 (MIT) [cli/lib,wasm] | https://github.com/Riey/fontconfig-parser
+- fontdb 0.23.0 (MIT) [cli/lib,wasm] | https://github.com/RazrFalcon/fontdb
+- futures-core 0.3.34 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/futures-rs
+- futures-task 0.3.34 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/futures-rs
+- futures-util 0.3.34 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/futures-rs
+- getrandom 0.2.17 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-random/getrandom
+- getrandom 0.3.4 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-random/getrandom
+- getrandom 0.4.3 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-random/getrandom
+- gif 0.14.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/image-rs/image-gif
+- half 2.7.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/VoidStarKat/half-rs
+- hashbrown 0.17.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/hashbrown
+- hypher 0.1.8 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/typst/hypher
+- image 0.25.10 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/image-rs/image
+- image-webp 0.2.4 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/image-rs/image-webp
+- imagesize 0.14.0 (MIT) [cli/lib,wasm] | https://github.com/Roughsketch/imagesize
+- indexmap 2.14.2 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/indexmap-rs/indexmap
+- itoa 1.0.19 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/dtolnay/itoa
+- js-sys 0.3.107 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys
+- krilla 0.8.2 (MIT OR Apache-2.0) [cli/lib,wasm] [vendored] | https://github.com/LaurenzV/krilla
+- krilla-svg 0.8.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/LaurenzV/krilla
+- kurbo 0.13.1 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/linebender/kurbo
+- libc 0.2.191 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/libc
+- libm 0.2.16 (MIT) [cli/lib,wasm] | https://github.com/rust-lang/compiler-builtins
+- log 0.4.35 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/log
+- memchr 2.8.3 (Unlicense OR MIT) [cli/lib,wasm] | https://github.com/BurntSushi/memchr
+- memmap2 0.9.12 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/RazrFalcon/memmap2-rs
+- miniz_oxide 0.8.9 (MIT OR Zlib OR Apache-2.0) [cli/lib,wasm] | https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+- miniz_oxide 0.9.1 (MIT OR Zlib OR Apache-2.0) [cli/lib,wasm] | https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+- moxcms 0.8.1 (BSD-3-Clause OR Apache-2.0) [cli/lib,wasm] | https://github.com/awxkee/moxcms.git
+- nix 0.32.0 (MIT) [cli/lib,wasm] | https://github.com/nix-rust/nix
+- num-conv 0.2.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/jhpratt/num-conv
+- num-traits 0.2.19 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-num/num-traits
+- pdf-writer 0.15.0 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/typst/pdf-writer
+- pico-args 0.5.0 (MIT) [cli/lib,wasm] | https://github.com/RazrFalcon/pico-args
+- pin-project-lite 0.2.19 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/taiki-e/pin-project-lite
+- png 0.18.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/image-rs/image-png
+- polycool 0.4.0 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/linebender/kurbo
+- powerfmt 0.2.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/jhpratt/powerfmt
+- proc-macro2 1.0.107 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/dtolnay/proc-macro2
+- pxfm 0.1.30 (BSD-3-Clause OR Apache-2.0) [cli/lib,wasm] | https://github.com/awxkee/pxfm
+- quick-error 2.0.1 (MIT/Apache-2.0) [cli/lib,wasm] | http://github.com/tailhook/quick-error
+- quote 1.0.47 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/dtolnay/quote
+- r-efi 5.3.0 (MIT OR Apache-2.0 OR LGPL-2.1-or-later) [cli/lib,wasm] | https://github.com/r-efi/r-efi
+- r-efi 6.0.0 (MIT OR Apache-2.0 OR LGPL-2.1-or-later) [cli/lib,wasm] | https://github.com/r-efi/r-efi
+- rayon 1.12.0 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rayon-rs/rayon
+- rayon-core 1.13.0 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rayon-rs/rayon
+- read-fonts 0.39.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/googlefonts/fontations
+- regex 1.13.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/regex
+- regex-automata 0.4.19 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/regex
+- regex-syntax 0.8.12 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/rust-lang/regex
+- resvg 0.47.0 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/linebender/resvg
+- rgb 0.8.53 (MIT) [cli/lib,wasm] | https://github.com/kornelski/rust-rgb
+- roxmltree 0.20.0 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/RazrFalcon/roxmltree
+- roxmltree 0.21.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/RazrFalcon/roxmltree
+- rustc-hash 2.1.3 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/rust-lang/rustc-hash
+- rustversion 1.0.23 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/dtolnay/rustversion
+- rustybuzz 0.20.1 (MIT) [cli/lib,wasm] | https://github.com/harfbuzz/rustybuzz
+- ryu 1.0.23 (Apache-2.0 OR BSL-1.0) [cli/lib,wasm] | https://github.com/dtolnay/ryu
+- serde 1.0.229 (MIT OR Apache-2.0) [wasm] | https://github.com/serde-rs/serde
+- serde_core 1.0.229 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/serde-rs/serde
+- serde_derive 1.0.229 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/serde-rs/serde
+- serde_json 1.0.154 (MIT OR Apache-2.0) [wasm] | https://github.com/serde-rs/json
+- simd-adler32 0.3.10 (MIT) [cli/lib,wasm] | https://github.com/mcountryman/simd-adler32
+- simplecss 0.2.2 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/linebender/simplecss
+- siphasher 1.0.4 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/jedisct1/rust-siphash
+- skrifa 0.42.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/googlefonts/fontations
+- slab 0.4.12 (MIT) [cli/lib,wasm] | https://github.com/tokio-rs/slab
+- slotmap 1.1.1 (Zlib) [cli/lib,wasm] | https://github.com/orlp/slotmap
+- smallvec 1.16.6 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/smallvec/smallvec
+- stable_deref_trait 1.2.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/storyyeller/stable_deref_trait
+- strict-num 0.1.1 (MIT) [cli/lib,wasm] | https://github.com/RazrFalcon/strict-num
+- subsetter 0.2.6 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/typst/subsetter
+- svgtypes 0.16.2 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/linebender/svgtypes
+- syn 2.0.119 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/dtolnay/syn
+- syn 3.0.10 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/dtolnay/syn
+- synstructure 0.14.0 (MIT) [cli/lib,wasm] | https://github.com/mystor/synstructure
+- tiff 0.11.3 (MIT) [cli/lib,wasm] | https://github.com/image-rs/image-tiff
+- time 0.3.55 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/time-rs/time
+- time-core 0.1.9 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/time-rs/time
+- time-macros 0.2.32 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/time-rs/time
+- tiny-skia 0.12.0 (BSD-3-Clause) [cli/lib,wasm] | https://github.com/linebender/tiny-skia
+- tiny-skia-path 0.12.0 (BSD-3-Clause) [cli/lib,wasm] | https://github.com/linebender/tiny-skia/tree/master/path
+- tinyvec 1.13.3 (Zlib OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/Lokathor/tinyvec
+- ttf-parser 0.25.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/harfbuzz/ttf-parser
+- typed-path 0.13.0 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/chipsenkbeil/typed-path
+- unicode-bidi 0.3.18 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/servo/unicode-bidi
+- unicode-bidi-mirroring 0.4.0 (MIT/Apache-2.0) [cli/lib,wasm] | https://github.com/RazrFalcon/unicode-bidi-mirroring
+- unicode-ccc 0.4.0 (MIT/Apache-2.0) [cli/lib,wasm] | https://github.com/RazrFalcon/unicode-ccc
+- unicode-ident 1.0.27 ((MIT OR Apache-2.0) AND Unicode-3.0) [cli/lib,wasm] | https://github.com/dtolnay/unicode-ident
+- unicode-properties 0.1.5 ((MIT OR Apache-2.0) AND Unicode-3.0) [cli/lib,wasm] | https://github.com/unicode-rs/unicode-properties
+- unicode-script 0.5.9 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/unicode-rs/unicode-script
+- unicode-vo 0.1.0 (MIT/Apache-2.0) [cli/lib,wasm] | https://github.com/RazrFalcon/unicode-vo
+- usvg 0.47.0 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/linebender/resvg
+- version_check 0.9.5 (MIT/Apache-2.0) [cli/lib,wasm] | https://github.com/SergioBenitez/version_check
+- wasi 0.11.1+wasi-snapshot-preview1 (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/bytecodealliance/wasi
+- wasip2 1.0.4+wasi-0.2.12 (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/bytecodealliance/wasi-rs
+- wasm-bindgen 0.2.130 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/wasm-bindgen/wasm-bindgen
+- wasm-bindgen-macro 0.2.130 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro
+- wasm-bindgen-macro-support 0.2.130 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support
+- wasm-bindgen-shared 0.2.130 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared
+- weezl 0.1.12 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/image-rs/weezl
+- windows-link 0.2.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/microsoft/windows-rs
+- windows-sys 0.61.2 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/microsoft/windows-rs
+- wit-bindgen 0.57.1 (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/bytecodealliance/wit-bindgen
+- write-fonts 0.48.1 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/googlefonts/fontations
+- xmlwriter 0.1.0 (MIT) [cli/lib,wasm] | https://github.com/RazrFalcon/xmlwriter
+- xmp-writer 0.3.3 (MIT OR Apache-2.0) [cli/lib,wasm] | https://github.com/typst/xmp-writer
+- yoke 0.8.4 (Unicode-3.0) [cli/lib,wasm] | https://github.com/unicode-org/icu4x
+- yoke-derive 0.8.4 (Unicode-3.0) [cli/lib,wasm] | https://github.com/unicode-org/icu4x
+- zerocopy 0.8.65 (BSD-2-Clause OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/google/zerocopy
+- zerocopy-derive 0.8.65 (BSD-2-Clause OR Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/google/zerocopy
+- zerofrom 0.1.8 (Unicode-3.0) [cli/lib,wasm] | https://github.com/unicode-org/icu4x
+- zerofrom-derive 0.1.8 (Unicode-3.0) [cli/lib,wasm] | https://github.com/unicode-org/icu4x
+- zeroize 1.9.2 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/RustCrypto/utils
+- zeroize_derive 1.5.0 (Apache-2.0 OR MIT) [cli/lib,wasm] | https://github.com/RustCrypto/utils
+- zip 9.8.2 (MIT) [cli/lib,wasm] | https://github.com/zip-rs/zip2
+- zlib-rs 0.6.9 (Zlib) [cli/lib,wasm] | https://github.com/trifectatechfoundation/zlib-rs
+- zmij 1.0.23 (MIT) [wasm] | https://github.com/dtolnay/zmij
+- zopfli 0.8.4 (Apache-2.0) [cli/lib,wasm] | https://github.com/zopfli-rs/zopfli
+- zune-core 0.5.3 (MIT OR Apache-2.0 OR Zlib) [cli/lib,wasm] | https://github.com/etemesi254/zune-image
+- zune-jpeg 0.5.15 (MIT OR Apache-2.0 OR Zlib) [cli/lib,wasm] | https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
+
+===============================================================================
+5. Included License Texts (licenses/ directory)
+===============================================================================
+
+- licenses/0BSD.txt
+- licenses/APACHE-2.0.txt
+- licenses/BSD-2-CLAUSE.txt
+- licenses/BSD-3-CLAUSE.txt
+- licenses/BSL-1.0.txt
+- licenses/CC0-1.0.txt
+- licenses/GFL-1.0.txt
+- licenses/LPPL-1.3c.txt
+- licenses/MIT.txt
+- licenses/OFL-1.1.txt
+- licenses/UNICODE-3.0.txt
+- licenses/UNLICENSE.txt
+- licenses/ZLIB.txt

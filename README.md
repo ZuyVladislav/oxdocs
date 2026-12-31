@@ -14,9 +14,11 @@ This repository distributes **prebuilt cross-platform binaries** (`Linux x86_64/
 
 ---
 
-## Highlights in OxDocx v2.6.0
+## Highlights in OxDocx v2.6.1
 
-**OxDocx** parses OOXML directly into a typed `WordDocIR`, shapes text and native Office Math (`OMML`) via `rustybuzz` + OpenType `MATH`, runs a Microsoft Word-compatible paginator, and serializes PDF 1.7 / ISO 19005-2 PDF/A-2b directly via `krilla` — in a **~17 MiB single native binary** with **zero external runtime dependencies**.
+**OxDocx v2.6.1** is rebuilt across all five platforms from the verified v2.6 pure Rust engine with updated product licensing ([OxDocs Binary Distribution License](LICENSE)), a controlled distribution legal bundle (`LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.txt`, and `licenses/`), stripped build-path prefixes, and automated cross-platform artifact verification — preserving full v2.6 layout accuracy with zero regressions.
+
+**OxDocx** parses OOXML directly into a typed `WordDocIR`, shapes text and native Office Math (`OMML`) via `rustybuzz` + OpenType `MATH`, runs a Microsoft Word-compatible paginator, and serializes PDF 1.7 / ISO 19005-2 PDF/A-2b directly via `krilla` — in a **~17 MiB single native binary** (~25 MiB with 21 built-in open-source fallback fonts) with **zero external runtime dependencies**.
 
 - **#1 overall on NDB `convert_1000` (edition 2026-12, 1,000 unseen docs, Mac oracle):** **81.129 raw / 81.006 PageFair** (median **84.10**, **959 / 1,000** exact pages, `0` failures) — **+1.70** over `docx-editor 2.42.1` (`79.43`), **+2.78** over `jubarte-0.21.0` (`78.35`), **+11.54** over `WordCraft v0.22.0` (`69.59`), **+15.12** over `ONLYOFFICE 10.0` (`66.01`), and **+22.33** over `LibreOffice 26.8.3` (`58.80`).
 - **#1 overall on NDB-400 (All Markup review suite, 400 docs):** **83.724 raw / 83.694 PageFair** (median **84.98**, **394 / 400 = 98.5%** exact pages, **+3.79** over `jubarte-0.12.0` `79.93`, `0` failures).
@@ -61,9 +63,9 @@ Full methodology, hardware/environment details, and complete breakdowns across *
 
 ### NDB `convert_1000` (Edition 2026-12, 1,000 Documents, 5,429 Pages)
 
-| Engine | Raw Mean | Δ (OxDocx v2.6.0) | Exact Pages / Failures |
+| Engine | Raw Mean | Δ (OxDocx v2.6.1) | Exact Pages / Failures |
 | --- | ---: | ---: | ---: |
-| **OxDocx v2.6.0 (pure Rust)** | **81.13** (`81.129`) | — | **959 / 1,000** (`0` fail) |
+| **OxDocx v2.6.1 (pure Rust)** | **81.13** (`81.129`) | — | **959 / 1,000** (`0` fail) |
 | docx-editor 2.42.1 (best-effort) | 79.43 | **+1.70** | 4 failures |
 | jubarte-0.21.0 (Rust) | 78.35 | **+2.78** | — |
 | docxide 0.23.2 | 72.73 | **+8.40** | — |
@@ -75,18 +77,18 @@ Full methodology, hardware/environment details, and complete breakdowns across *
 
 | Corpus | Engine | Ink-F1 (±2px) | Exact Pages |
 | --- | --- | ---: | ---: |
-| **Blind Holdout (200 unseen docs)** | **OxDocx v2.6.0 (Windows Native)** | **91.94%** | **192 / 200 (96.0%)** |
-| | **OxDocx v2.6.0 (Open World 73, 0 MS)** | **91.62%** | **191 / 200 (95.5%)** |
+| **Blind Holdout (200 unseen docs)** | **OxDocx v2.6.1 (Windows Native)** | **91.94%** | **192 / 200 (96.0%)** |
+| | **OxDocx v2.6.1 (Open World 73, 0 MS)** | **91.62%** | **191 / 200 (95.5%)** |
 | | WordCraft v0.21.0 | 70.36% | 154 / 200 (77.0%) |
 | | LibreOffice 26.2.7.1 | 65.09% | 142 / 200 (71.0%) |
-| **9-Category Open Suite (800 docs)** | **OxDocx v2.6.0 (Windows Native)** | **96.77%** | **798 / 800 (99.8%)** |
-| | **OxDocx v2.6.0 (Open World 73, 0 MS)** | **96.57%** | **798 / 800 (99.8%)** |
+| **9-Category Open Suite (800 docs)** | **OxDocx v2.6.1 (Windows Native)** | **96.77%** | **798 / 800 (99.8%)** |
+| | **OxDocx v2.6.1 (Open World 73, 0 MS)** | **96.57%** | **798 / 800 (99.8%)** |
 | | WordCraft v0.21.0 | 71.30% | 603 / 800 (75.4%) |
 | | LibreOffice 26.2.7.1 | 67.47% | 579 / 800 (72.4%) |
-| **Real-World Public (50 docs)** | **OxDocx v2.6.0** | **98.30%** | **50 / 50 (100%)** |
+| **Real-World Public (50 docs)** | **OxDocx v2.6.1** | **98.30%** | **50 / 50 (100%)** |
 | | WordCraft v0.21.0 | 80.31% | 46 / 50 (92.0%) |
 | | LibreOffice 26.2.7.1 | 71.55% | 42 / 50 (84.0%) |
-| **Real-World Blind (20 unseen docs)** | **OxDocx v2.6.0** | **92.03%** | **20 / 20 (100%)** |
+| **Real-World Blind (20 unseen docs)** | **OxDocx v2.6.1** | **92.03%** | **20 / 20 (100%)** |
 | | WordCraft v0.21.0 | 72.74% | 19 / 20 (95.0%) |
 | | LibreOffice 26.2.7.1 | 63.49% | 16 / 20 (80.0%) |
 
@@ -110,7 +112,7 @@ oxdocx input.docx output.pdf --pdf-a
 oxdocx input.docx output.pdf --pure-rust --font-dir /usr/share/fonts/open
 
 # High-throughput parallel batch conversion (single warmed font index)
-oxdocx --batch --parallel --in-dir ./docs --out-dir ./pdfs
+oxdocx --batch --parallel --metrics-json a.docx=a.pdf b.docx=b.pdf
 ```
 
 ---
@@ -133,9 +135,15 @@ Found a document where pagination, tables, formulas, or Track Changes diverge fr
 
 ## Licensing
 
-Prebuilt binaries in this repository are distributed under the [OxDocs Binary Distribution License](LICENSE):
+Copyright (c) 2026 Vladislav Zyuzin. All rights reserved.
+
+Starting with **v2.6.1**, prebuilt binaries in this repository are distributed under the [OxDocs Binary Distribution License](LICENSE):
 
 - **Free (Personal & Internal Business Use):** Free to use on desktops and internal production servers inside your organization, for academic research, evaluation, and benchmarks — with no watermarks, no page caps, and no telemetry.
-- **Commercial / OEM License:** Required to embed or bundle OxDocs / OxDocx inside competing office suites, editors, SDKs, or public paid conversion APIs, or for source code access and Enterprise SLA.
+- **Commercial / OEM License:** Required to embed or bundle OxDocs / OxDocx inside competing office suites, editors, SDKs, or public paid conversion APIs, for resale or commercial redistribution, or for source code access and Enterprise SLA.
+
+Every release archive includes `LICENSE`, [NOTICE](NOTICE), [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), and the full [licenses/](licenses/) directory for third-party Rust crates and bundled open-source fonts. Third-party open-source licenses govern solely their respective components and do not apply to OxDocx as a whole.
+
+Earlier releases up to and including **v2.6.0** were published under the Apache License, Version 2.0; rights validly granted for those prior versions are not retroactively revoked.
 
 For commercial licensing inquiries, contact **vlados9597@mail.ru** or open an issue.

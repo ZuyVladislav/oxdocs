@@ -1,0 +1,98 @@
+OxDocx (OxDocs Document Layout Engine)
+Copyright (c) 2026 Vladislav Zyuzin. All rights reserved.
+
+Product Licensing
+-----------------
+This OxDocx binary distribution (v2.6.1 and later) is licensed under the
+OxDocs Binary Distribution License (see LICENSE).
+
+- Free for personal, educational, academic, benchmarking, and internal
+  organizational document processing (no watermarks, no page limits,
+  no telemetry).
+- Separate Commercial / OEM License required for embedding in competing office
+  suites, editors, or SDKs, offering public/paid conversion services, resale,
+  commercial redistribution, or source code access.
+- Commercial licensing contact: vlados9597@mail.ru
+- Public releases and documentation: https://github.com/ZuyVladislav/oxdocs
+
+Historical Open-Source Versions
+-------------------------------
+Earlier releases up to and including v2.6.0 were previously published under the
+Apache License, Version 2.0. Rights validly granted under Apache-2.0 for those
+earlier published versions are not retroactively revoked.
+
+Important Scope Clarification
+-----------------------------
+The third-party open-source components and fonts listed below retain their own
+original licenses (copies provided in the licenses/ directory and enumerated
+in THIRD-PARTY-NOTICES.txt). Those third-party licenses apply solely to their
+respective components and do not apply to OxDocx as a whole.
+
+===============================================================================
+Third-Party Components, Modifications, and Bundled Open-Source Fonts
+===============================================================================
+
+1. Vendored `krilla` v0.8.2 (modified)
+   - Upstream project: https://github.com/LaurenzV/krilla
+   - Copyright: Laurenz Stampfl and contributors
+   - Upstream license: MIT OR Apache-2.0 (distributed here under Apache-2.0;
+     see licenses/APACHE-2.0.txt).
+   - Included ICC color profile assets (`sRGB-v2-magic.icc`, `sRGB-v4.icc`,
+     `sGrey-v2-magic.icc`, `sGrey-v4.icc`) retain their upstream CC0-1.0
+     license (see licenses/CC0-1.0.txt).
+   - Summary of modifications carried in OxDocx (in compliance with Section
+     4(b) of the Apache License, Version 2.0):
+     * `src/text/font.rs` (modified): emits the font descriptor ascent and
+       descent selected by `skrifa`, respecting the OpenType `USE_TYPO_METRICS`
+       flag.
+     * Updated annotation bounds to use primitive `f32` infinity constants.
+
+2. Third-Party Crate Attributions and Upstream Notices
+   - `subsetter` v0.2.6 (MIT OR Apache-2.0): includes code adapted from
+     `ttf-parser` (Copyright (c) 2018 Yevhenii Reizner, MIT) and `fonttools`
+     (Copyright (c) 2017 Just van Rossum, MIT).
+   - `cfg_aliases` v0.2.2 (MIT): includes macro code adapted from
+     `tectonic_cfg_support` (MIT).
+   - `yoke`, `yoke-derive`, `zerofrom`, `zerofrom-derive`, `unicode-ident`,
+     `unicode-properties` (Unicode-3.0; includes portions adapted from ICU4C /
+     ICU4J, Copyright 1995-2016 International Business Machines Corporation
+     and others; see licenses/UNICODE-3.0.txt).
+   - All Rust crates statically linked into this binary are enumerated with
+     versions and license identifiers in THIRD-PARTY-NOTICES.txt, with full
+     license texts in licenses/.
+
+3. Numeric Open-Font Metric Data (`oxdocx-metrics`)
+   - Purely numeric OpenType OS/2, hmtx `x_advance`, kerning, and OpenType
+     MATH metric tables (0 bytes of proprietary fonts, glyph outlines, or
+     hinting).
+   - Used solely when rendering with open-source substitute fonts; returns
+     `None` when the requested font is natively installed.
+   - Includes numeric OpenType metrics derived from Lato 2.015 (Copyright
+     2011-2015 tyPoland, Lukasz Dziedzic, SIL Open Font License 1.1,
+     https://www.latofonts.com/) and Open Sans (Copyright 2020 The Open Sans
+     Project Authors, SIL Open Font License 1.1 / Apache-2.0).
+
+4. Bundled Open-Source Fallback Fonts (No Proprietary Microsoft Fonts)
+   - OxDocx does NOT bundle, distribute, or embed any proprietary Microsoft
+     fonts (such as Times New Roman, Calibri, Cambria, or Arial).
+   - Standalone CLI binaries built with default `bundled-fonts` embed 21
+     unmodified open-source metric-compatible font files as a zero-config
+     fallback for headless environments without system fonts:
+     * Liberation Fonts v2.1.5 (`Liberation Serif`, `Liberation Sans`,
+       `Liberation Mono`, 12 faces) - Digitized data Copyright (c) 2010 Google
+       Corporation; Copyright (c) 2012 Red Hat, Inc. Licensed under SIL Open
+       Font License 1.1 (see licenses/OFL-1.1.txt).
+     * `Carlito` v1.103 (4 faces, unmodified) - Copyright (c) 2010-2013 by
+       tyPoland Lukasz Dziedzic with Reserved Font Name "Carlito". Licensed
+       under SIL Open Font License 1.1 (see licenses/OFL-1.1.txt).
+     * `Caladea` v1.002 (4 faces) - Copyright (c) 2012 Huerta Tipografia.
+       Licensed under Apache License 2.0 (see licenses/APACHE-2.0.txt).
+     * `NewComputerModernMath` (`NewCMMath-Regular.otf`, v4.0, 1 face,
+       unmodified) - Copyright (c) 2019-2026 Antonis Tsolomitis. Licensed under
+       GUST Font License 1.0 (see licenses/GFL-1.0.txt) / LaTeX Project Public
+       License 1.3c or later (see licenses/LPPL-1.3c.txt).
+   - Document-embedded fonts (`word/fontTable.xml` + `word/fonts/*.odttf`)
+     supplied inside user input `.docx` archives are deobfuscated in memory per
+     ECMA-376 Part 1 section 17.8.1 solely for rendering that document.
+   - When system fonts or `--font-dir` are supplied, installed/specified fonts
+     always take priority.
