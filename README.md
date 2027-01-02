@@ -4,8 +4,8 @@
 
 [![Release](https://img.shields.io/github/v/release/ZuyVladislav/oxdocs)](https://github.com/ZuyVladislav/oxdocs/releases)
 [![License](https://img.shields.io/badge/License-Free%20Binary%20%2F%20Commercial%20OEM-blue.svg)](LICENSE)
-[![NDB convert_1000](https://img.shields.io/badge/NDB%20convert__1000-%231%20(81.12)-10b981.svg)](docs/BENCHMARKS.md)
-[![NDB-400](https://img.shields.io/badge/NDB--400%20All%20Markup-%231%20(83.83)-10b981.svg)](docs/BENCHMARKS.md)
+[![NDB convert_1000](https://img.shields.io/badge/NDB%20convert__1000-%231%20(81.33)-10b981.svg)](docs/BENCHMARKS.md)
+[![NDB-400](https://img.shields.io/badge/NDB--400%20All%20Markup-%231%20(84.00)-10b981.svg)](docs/BENCHMARKS.md)
 
 This repository distributes **prebuilt cross-platform binaries** (`Linux x86_64/aarch64`, `Windows x86_64`, `macOS aarch64/x86_64`), benchmark methodology, visual comparisons, and the public issue tracker for **OxDocs** / **OxDocx**.
 
@@ -14,19 +14,19 @@ This repository distributes **prebuilt cross-platform binaries** (`Linux x86_64/
 
 ---
 
-## Highlights in OxDocx v2.7.0
+## Highlights in OxDocx v2.8.0
 
-**OxDocx v2.7.0** advances our pure Rust direct layout engine across footnotes, `TopAndBottom` horizontal separators, nested floating tables, and wrapped display Office Math (`OMML`) — improving **NDB-400** (**83.825**, **+0.101**), **Open World 1,617** (**87.462**, **+0.091**, `lt_50: 16 -> 15`), **9-Category Open 800** (**96.82%** Win / **96.62%** OW73, `lt70: 263 -> 255`), and **Blind Holdout 200** (**91.97%** Win / **91.65%** OW73) with **zero regressions across all 15 suites** and **1,359 / 1,359** unit tests (`0` warnings).
+**OxDocx v2.8.0** delivers broad gains across **14 of 15 evaluation suites** with **zero regressions** — advancing **NDB `convert_1000`** to **81.327** (**+0.205**, `lt_50: 68 -> 67`), **NDB-400** to **84.000** (`83.9996`, **+0.174**), **Open World 1,617** to **87.623** (**+0.161**, median **90.01**), **Real-World Blind 20** to **92.84%** (**+0.81 pp**), **9-Category Open 800** to **96.96%** Win / **96.75%** OW73 (`lt70: 255 -> 238`), **Legacy 150** to **95.02%**, and **Blind Holdout 200** to **91.98%** Win / **91.67%** OW73, backed by **1,371 / 1,371** unit tests (`0` warnings).
 
 **OxDocx** parses OOXML directly into a typed `WordDocIR`, shapes text and native Office Math (`OMML`) via `rustybuzz` + OpenType `MATH`, runs a Microsoft Word-compatible paginator, and serializes PDF 1.7 / ISO 19005-2 PDF/A-2b directly via `krilla` — in a **~17 MiB single native binary** (~25 MiB with 21 built-in open-source fallback fonts) with **zero external runtime dependencies**.
 
-- **#1 overall on NDB `convert_1000` (edition 2026-12, 1,000 unseen docs, Mac oracle):** **81.123 raw / 81.000 PageFair** (median **84.15**, **959 / 1,000** exact pages, `0` failures) — **+1.69** over `docx-editor 2.42.1` (`79.43`), **+2.77** over `jubarte-0.21.0` (`78.35`), **+11.53** over `WordCraft v0.22.0` (`69.59`), **+15.11** over `ONLYOFFICE 10.0` (`66.01`), and **+22.32** over `LibreOffice 26.8.3` (`58.80`).
-- **#1 overall on NDB-400 (All Markup review suite, 400 docs):** **83.825 raw / 83.796 PageFair** (median **85.09**, **394 / 400 = 98.5%** exact pages, **+3.90** over `jubarte-0.12.0` `79.93`, `0` failures).
-- **Blind Holdout (200 unseen docs, 1,694 pages):** **91.97%** Windows (**192 / 200** exact, median **99.96%**) / **91.65%** on **0 Microsoft fonts** (`Open World 73`, **191 / 200** exact).
-- **9-Category Open Suite (800 docs, 6,947 pages):** **96.82%** Windows (**798 / 800** exact, median **99.99%**, `lt70 = 255`) / **96.62%** on **0 Microsoft fonts** (**798 / 800** exact — full exact-page parity with Windows).
-- **Open World 1,617:** **87.462 raw** (**1,612 / 1,617 = 99.69%** exact pages, `lt_50 = 15`, `0` failures).
-- **Real-World Blind (20 unseen docs) & Legacy 150:** **92.03%** (**20 / 20 = 100%** exact) and **94.98%** (**150 / 150 = 100%** exact).
-- **What changed in v2.7.0:** underlined `<w:tab/>` footnote separator width/indent resolution and legacy `compat <= 14` `13.4 pt` separator threshold; `Auto(>= 1.14)` `space_after` retention above existing footnotes; thin `WrapMode::TopAndBottom` horizontal separators in non-empty paragraphs with preserved `own_before` spacing and single-line textbox bottom fitting; splitting non-full-width floating tables with `!allow_overlap` and empty-paragraph wrapping around `cell_exclusions`; preserved `limLow` typographic clearance under descenders and full `Cambria Math` bounds for wrapped display `<m:oMathPara>` equations.
+- **#1 overall on NDB `convert_1000` (edition 2026-12, 1,000 unseen docs, Mac oracle):** **81.327 raw / 81.203 PageFair** (median **84.25**, **959 / 1,000** exact pages, `lt_50 = 67`, `0` failures) — **+1.90** over `docx-editor 2.42.1` (`79.43`), **+2.98** over `jubarte-0.21.0` (`78.35`), **+11.74** over `WordCraft v0.22.0` (`69.59`), **+15.32** over `ONLYOFFICE 10.0` (`66.01`), and **+22.53** over `LibreOffice 26.8.3` (`58.80`).
+- **#1 overall on NDB-400 (All Markup review suite, 400 docs):** **84.000 raw / 83.970 PageFair** (median **85.11**, **394 / 400 = 98.5%** exact pages, **+4.07** over `jubarte-0.12.0` `79.93`, `0` failures).
+- **Blind Holdout (200 unseen docs, 1,694 pages):** **91.98%** Windows (**192 / 200** exact, median **99.96%**) / **91.67%** on **0 Microsoft fonts** (`Open World 73`, **191 / 200** exact).
+- **9-Category Open Suite (800 docs, 6,947 pages):** **96.96%** Windows (**798 / 800** exact, median **99.99%**, `lt70 = 238`) / **96.75%** on **0 Microsoft fonts** (**798 / 800** exact — full exact-page parity with Windows).
+- **Open World 1,617:** **87.623 raw** (**1,612 / 1,617 = 99.69%** exact pages, median **90.01**, `lt_50 = 15`, `0` failures).
+- **Real-World Blind (20 unseen docs) & Legacy 150:** **92.84%** (**20 / 20 = 100%** exact, **+0.81 pp**) and **95.02%** (**150 / 150 = 100%** exact).
+- **What changed in v2.8.0:** point-sized decorative (`twistedLines1`/`twistedLines2`), phase-aligned dashed (`dotDash`/`dotDotDash`/`dashSmallGap`), and wavy (`wave`/`doubleWave`) page borders; Arabic/Farsi/Urdu RTL Western-digit delegation, empty bidi `szCs` mark sizing, and RTL `space_after` above opening footnotes; Office 365 `USE_TYPO_METRICS` raw-`hhea` baseline parity (`Tenorite`, `Grandview`, `Bierstadt`) and bold-only display CloudFonts (`Aharoni`, `Bebas Neue`, `Posterama`); filtering unreferenced Margin reply comments; headerless collapsed-border table continuation top-border half-width reserve; and contiguous multi-run spacing around inline `<m:oMath>`.
 - **Security & Archival Hardening:** **360 / 360** adversarial security corpus passes (ZIP/XML/SVG/raster decompression bombs, zero network access, zero leaks), strict **ISO 19005-2 PDF/A-2b** (`--pdf-a`), and deterministic bit-exact PDF output.
 - **Fast & Lightweight:** **~17 MiB** stripped CLI (~25 MiB with 21 built-in OFL fallback fonts), **250–530 pages/s** batch throughput (`~18s` for 1,000 docs / 5,429 pages), runs comfortably inside `512 MiB` read-only Linux containers.
 
@@ -64,32 +64,32 @@ Full methodology, hardware/environment details, and complete breakdowns across *
 
 ### NDB `convert_1000` (Edition 2026-12, 1,000 Documents, 5,429 Pages)
 
-| Engine | Raw Mean | Δ (OxDocx v2.7.0) | Exact Pages / Failures |
+| Engine | Raw Mean | Δ (OxDocx v2.8.0) | Exact Pages / Failures |
 | --- | ---: | ---: | ---: |
-| **OxDocx v2.7.0 (pure Rust)** | **81.12** (`81.123`) | — | **959 / 1,000** (`0` fail) |
-| docx-editor 2.42.1 (best-effort) | 79.43 | **+1.69** | 4 failures |
-| jubarte-0.21.0 (Rust) | 78.35 | **+2.77** | — |
-| docxide 0.23.2 | 72.73 | **+8.39** | — |
-| WordCraft v0.22.0 (`--markup`) | 69.59 | **+11.53** | 890 / 1,000 (`0` fail) |
-| ONLYOFFICE 10.0 | 66.01 | **+15.11** | — |
-| LibreOffice 26.8.3 | 58.80 | **+22.32** | — |
+| **OxDocx v2.8.0 (pure Rust)** | **81.33** (`81.327`) | — | **959 / 1,000** (`0` fail) |
+| docx-editor 2.42.1 (best-effort) | 79.43 | **+1.90** | 4 failures |
+| jubarte-0.21.0 (Rust) | 78.35 | **+2.98** | — |
+| docxide 0.23.2 | 72.73 | **+8.60** | — |
+| WordCraft v0.22.0 (`--markup`) | 69.59 | **+11.74** | 890 / 1,000 (`0` fail) |
+| ONLYOFFICE 10.0 | 66.01 | **+15.32** | — |
+| LibreOffice 26.8.3 | 58.80 | **+22.53** | — |
 
 ### General Corpora (1,070 Documents, 8,955 Pages, Ink-F1 ±2px vs MS Word)
 
 | Corpus | Engine | Ink-F1 (±2px) | Exact Pages |
 | --- | --- | ---: | ---: |
-| **Blind Holdout (200 unseen docs)** | **OxDocx v2.7.0 (Windows Native)** | **91.97%** | **192 / 200 (96.0%)** |
-| | **OxDocx v2.7.0 (Open World 73, 0 MS)** | **91.65%** | **191 / 200 (95.5%)** |
+| **Blind Holdout (200 unseen docs)** | **OxDocx v2.8.0 (Windows Native)** | **91.98%** | **192 / 200 (96.0%)** |
+| | **OxDocx v2.8.0 (Open World 73, 0 MS)** | **91.67%** | **191 / 200 (95.5%)** |
 | | WordCraft v0.21.0 | 70.36% | 154 / 200 (77.0%) |
 | | LibreOffice 26.2.7.1 | 65.09% | 142 / 200 (71.0%) |
-| **9-Category Open Suite (800 docs)** | **OxDocx v2.7.0 (Windows Native)** | **96.82%** | **798 / 800 (99.8%)** |
-| | **OxDocx v2.7.0 (Open World 73, 0 MS)** | **96.62%** | **798 / 800 (99.8%)** |
+| **9-Category Open Suite (800 docs)** | **OxDocx v2.8.0 (Windows Native)** | **96.96%** | **798 / 800 (99.8%)** |
+| | **OxDocx v2.8.0 (Open World 73, 0 MS)** | **96.75%** | **798 / 800 (99.8%)** |
 | | WordCraft v0.21.0 | 71.30% | 603 / 800 (75.4%) |
 | | LibreOffice 26.2.7.1 | 67.47% | 579 / 800 (72.4%) |
-| **Real-World Public (50 docs)** | **OxDocx v2.7.0** | **98.30%** | **50 / 50 (100%)** |
+| **Real-World Public (50 docs)** | **OxDocx v2.8.0** | **98.37%** | **50 / 50 (100%)** |
 | | WordCraft v0.21.0 | 80.31% | 46 / 50 (92.0%) |
 | | LibreOffice 26.2.7.1 | 71.55% | 42 / 50 (84.0%) |
-| **Real-World Blind (20 unseen docs)** | **OxDocx v2.7.0** | **92.03%** | **20 / 20 (100%)** |
+| **Real-World Blind (20 unseen docs)** | **OxDocx v2.8.0** | **92.84%** | **20 / 20 (100%)** |
 | | WordCraft v0.21.0 | 72.74% | 19 / 20 (95.0%) |
 | | LibreOffice 26.2.7.1 | 63.49% | 16 / 20 (80.0%) |
 
